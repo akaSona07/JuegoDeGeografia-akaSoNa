@@ -1,2 +1,2 @@
 # JuegoDeGeografia-akaSoNa
-Juego de geografía con 3 modos diferentes
+Juego de geografía con varios modos diferentes
