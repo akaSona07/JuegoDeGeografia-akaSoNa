@@ -1,0 +1,342 @@
+/* =====================================================================
+   akaSoNa v2.0 · HOJA DE ESTILOS (style.css)
+   ---------------------------------------------------------------------
+   CÓMO USAR ESTE ARCHIVO
+   - Los colores y las fuentes se cambian en el apartado 1 (:root).
+   - Los id="" del HTML son solo para JavaScript. El aspecto se controla
+     con class="" (las clases están en español para que se entiendan).
+   - Todos los tamaños en "rem" dependen del tamaño de letra base.
+
+   ÍNDICE
+    1. Colores y fuentes (variables)
+    2. Base de la página
+    3. Cabecera (título)
+    4. Páginas (la "hoja" blanca de cada pantalla)
+    5. Elementos generales: botones, campos, foco
+    6. Menús: textos de ayuda y botones de modo
+    7. Pantalla de juego: marco, bandera, mensaje, respuesta, botones
+    8. Sellos y puntos flotantes
+    9. Marcador (rondas, aciertos, fallos...)
+   10. Mapa
+   11. Récords, ranking y pantalla final
+   12. Accesibilidad (menos animaciones)
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. COLORES Y FUENTES  ← aquí cambias el "look" de todo el juego
+   --------------------------------------------------------------------- */
+:root {
+  /* Colores principales (tema pasaporte) */
+  --color-azul-pasaporte: #0f1f38;   /* fondo de la página y botones oscuros */
+  --color-azul-fondo-claro: #1d3a63; /* zona más clara del degradado del fondo */
+  --color-dorado: #c8a24a;           /* título, texto sobre azul, foco */
+  --color-dorado-oscuro: #a3791a;    /* sello "revelada" y contador de reveladas */
+  --color-papel: #e8eee4;            /* fondo de las hojas */
+  --color-papel-claro: #f7f9f5;      /* marco de la bandera, tarjetas y botones */
+  --color-tinta: #1d2b3a;            /* texto y bordes oscuros */
+  --color-verde: #1f7a4d;            /* aciertos */
+  --color-rojo: #b3262e;             /* fallos */
+  --color-borde: #7f9a8b;            /* líneas y bordes suaves */
+  --color-blanco: #fff;              /* campos de texto */
+
+  /* Colores del mapa */
+  --mapa-mar: #d7e3e6;
+  --mapa-tierra: #c7d5c1;
+  --mapa-frontera: #6d8a7a;
+  --mapa-objetivo: #d94f3d;          /* país iluminado / país a encontrar */
+  --mapa-correcto: #2e9a63;
+  --mapa-incorrecto: #b3262e;
+
+  /* Fuentes (con alternativa por si no cargan) */
+  --fuente-texto: "Old Standard TT", Georgia, serif;
+  --fuente-maquina: "Special Elite", "Courier New", monospace; /* números, sellos, campos */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE DE LA PÁGINA
+   --------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;          /* centra el juego en horizontal */
+  padding: 24px 14px;               /* margen alrededor (arriba/abajo, lados) */
+  font-family: var(--fuente-texto);
+  color: var(--color-tinta);
+  background: radial-gradient(circle at 50% 0, var(--color-azul-fondo-claro) 0, var(--color-azul-pasaporte) 62%);
+}
+
+/* Contenedor de todo el juego: ancho máximo en pantallas grandes */
+.libro { width: 100%; max-width: 520px; }
+
+/* Atributo hidden: oculta el elemento aunque otra regla diga lo contrario */
+[hidden] { display: none !important; }
+
+
+/* ---------------------------------------------------------------------
+   3. CABECERA (título "akaSoNa v2.0" y frase)
+   --------------------------------------------------------------------- */
+.cabecera { text-align: center; color: var(--color-dorado); padding: 6px 0 18px; }
+.cabecera h1 { margin: 0; font-size: 2rem; letter-spacing: .04em; font-weight: 700; }
+.cabecera p  { margin: 6px 0 0; font-style: italic; opacity: .85; }
+
+
+/* ---------------------------------------------------------------------
+   4. PÁGINAS: la "hoja" de papel que contiene cada pantalla
+   --------------------------------------------------------------------- */
+.pagina {
+  position: relative;
+  /* papel con un dibujo muy suave de círculos concéntricos */
+  background: var(--color-papel) repeating-radial-gradient(circle at 18% 28%, transparent 0 9px, rgba(60, 100, 80, .07) 9px 10px);
+  border: 3px double var(--color-borde);
+  border-radius: 8px;
+  padding: 22px 20px 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. ELEMENTOS GENERALES: botones, campos de texto, foco
+   --------------------------------------------------------------------- */
+input, select, button { font: inherit; color: inherit; }
+
+/* Botón normal (borde oscuro, fondo transparente) */
+button {
+  cursor: pointer;
+  padding: 11px 16px;
+  border: 2px solid var(--color-tinta);
+  border-radius: 4px;
+  background: transparent;
+  font-weight: 700;
+}
+button:hover { filter: brightness(1.12); }
+
+/* Contorno dorado al navegar con teclado */
+:focus-visible { outline: 3px solid var(--color-dorado); outline-offset: 2px; }
+
+/* Botón ancho que ocupa toda la fila (Volver, Borrar récords...) */
+.boton-ancho       { margin-top: 16px; width: 100%; }
+.boton-ancho-junto { margin-top: 8px;  width: 100%; }  /* igual, con menos separación */
+
+/* Fila horizontal (campo + botón) y grupo de botones pegados */
+.fila          { display: flex; gap: 8px; margin-top: 8px; }
+.grupo-botones { display: flex; gap: 8px; }
+.centrado      { text-align: center; margin: 12px 0 4px; }
+
+
+/* ---------------------------------------------------------------------
+   6. MENÚS: títulos, textos de ayuda y botones de modo
+   --------------------------------------------------------------------- */
+.pantalla-menu h2 { margin: 0; font-size: 1.3rem; text-align: center; }
+
+/* Frase pequeña en cursiva bajo un título */
+.pantalla-menu .texto-ayuda { margin: 4px 0 0; text-align: center; font-style: italic; font-size: .92rem; }
+.texto-error { color: var(--color-rojo); }
+
+/* Lista de botones apilados */
+.lista-botones { display: grid; gap: 12px; margin-top: 14px; }
+/* Variante con línea de separación encima (grupo "Supervivencia / Ranking...") */
+.lista-botones.con-separador { margin-top: 22px; padding-top: 20px; border-top: 2px solid var(--color-borde); }
+
+/* Botón grande de modo: título + frase pequeña debajo */
+.boton-modo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 1.1rem;
+  background: var(--color-papel-claro);
+}
+.boton-modo small { font-weight: 400; font-style: italic; font-size: .9rem; }
+.boton-modo[disabled] { opacity: .55; cursor: not-allowed; border-style: dashed; filter: none; }  /* bloqueado */
+
+
+/* ---------------------------------------------------------------------
+   7. PANTALLA DE JUEGO
+   --------------------------------------------------------------------- */
+/* Marco punteado donde se ve la bandera (o el mapa) */
+.marco-juego {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  padding: 16px;
+  background: var(--color-papel-claro);
+  border: 2px dashed var(--color-borde);
+  border-radius: 4px;
+}
+/* Cuando el marco contiene el mapa: sin margen interior */
+.marco-juego.con-mapa { display: block; padding: 0; min-height: 0; overflow: hidden; }
+
+/* La bandera */
+.bandera { max-width: 100%; max-height: 190px; object-fit: contain; box-shadow: 0 2px 8px rgba(0, 0, 0, .28); }
+
+/* Frase de resultado ("Correcto: España.", "¿Qué país está iluminado?"...) */
+.mensaje { min-height: 3.2em; margin: 14px 0 6px; text-align: center; font-size: 1.05rem; }
+
+/* Campo donde se escribe el país */
+.campo-respuesta {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  font-family: var(--fuente-maquina);
+  font-size: 1.05rem;
+  background: var(--color-blanco);
+  border: 2px solid var(--color-tinta);
+  border-radius: 4px;
+}
+
+/* Botón principal azul ("Comprobar" / "Siguiente") */
+.boton-principal { background: var(--color-azul-pasaporte); color: var(--color-dorado); border-color: var(--color-azul-pasaporte); }
+
+/* Fila de herramientas (Modos / Revelar) */
+.fila-herramientas { justify-content: space-between; align-items: center; }
+
+
+/* ---------------------------------------------------------------------
+   8. SELLOS (acierto/fallo/revelada) Y PUNTOS FLOTANTES (+150)
+   --------------------------------------------------------------------- */
+/* Sello: invisible hasta que se le añade la clase "visible" */
+.sello {
+  position: absolute;
+  right: 6px;
+  bottom: 10px;
+  padding: 6px 14px;
+  font: 1.5rem/1 var(--fuente-maquina);
+  border: 4px double currentColor;
+  border-radius: 6px;
+  transform: rotate(-12deg);
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(247, 249, 245, .82);
+}
+.sello.visible { opacity: .94; animation: sellar .28s ease-out; }
+.sello.acierto  { color: var(--color-verde); }
+.sello.fallo    { color: var(--color-rojo); }
+.sello.revelada { color: var(--color-dorado-oscuro); }
+.sello.en-linea { position: static; display: inline-block; }  /* sello "¡Nuevo récord!" dentro del texto */
+
+/* Animación: el sello "cae" desde grande */
+@keyframes sellar {
+  from { transform: rotate(-12deg) scale(2.2); opacity: 0; }
+  to   { transform: rotate(-12deg) scale(1);   opacity: .94; }
+}
+
+/* Puntos que suben y desaparecen tras un acierto */
+.puntos-flotantes {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 1.7rem var(--fuente-maquina);
+  color: var(--color-verde);
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 0 var(--color-blanco);
+}
+.puntos-flotantes.visible { animation: flotar 1.3s ease-out forwards; }
+
+@keyframes flotar {
+  from { transform: translateY(0);     opacity: 1; }
+  to   { transform: translateY(-34px); opacity: 0; }
+}
+
+
+/* ---------------------------------------------------------------------
+   9. MARCADOR (rondas, aciertos, fallos, puntos, racha...)
+   --------------------------------------------------------------------- */
+.marcador {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 casillas iguales */
+  gap: 8px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 2px solid var(--color-borde);
+  text-align: center;
+}
+.marcador div { margin: 0; }
+.marcador dt  { font-size: .82rem; font-style: italic; }                      /* nombre (Rondas...) */
+.marcador dd  { margin: 2px 0 0; font: 1.6rem var(--fuente-maquina); }        /* número */
+.marcador .aciertos dd  { color: var(--color-verde); }
+.marcador .fallos dd    { color: var(--color-rojo); }
+.marcador .reveladas dd { color: var(--color-dorado-oscuro); }
+
+
+/* ---------------------------------------------------------------------
+   10. MAPA
+   --------------------------------------------------------------------- */
+.mapa-contenedor { position: relative; }
+
+/* El dibujo del mapa (SVG). La proporción 360/145 es la del mapa mundial */
+.mapa { display: block; width: 100%; aspect-ratio: 360/145; background: var(--mapa-mar); touch-action: none; cursor: grab; }
+
+/* Cada país */
+.mapa path { fill: var(--mapa-tierra); stroke: var(--mapa-frontera); stroke-width: .6; vector-effect: non-scaling-stroke; }
+
+/* Círculo que marca los países diminutos (Mónaco, Malta...) */
+.mapa .anillo { fill: transparent; stroke: var(--mapa-frontera); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* Estados de un país: objetivo (a encontrar), correcto (verde), incorrecto (rojo) */
+.mapa .objetivo    { fill: var(--mapa-objetivo); }
+.mapa .correcto    { fill: var(--mapa-correcto); }
+.mapa .incorrecto  { fill: var(--mapa-incorrecto); }
+/* Lo mismo para los círculos de los países diminutos (relleno suave + borde) */
+.mapa circle.objetivo   { fill: rgba(217, 79, 61, .3);  stroke: var(--mapa-objetivo);    stroke-width: 2.5; }
+.mapa circle.correcto   { fill: rgba(46, 154, 99, .3);  stroke: var(--mapa-correcto);    stroke-width: 2.5; }
+.mapa circle.incorrecto { fill: rgba(179, 38, 46, .3);  stroke: var(--mapa-incorrecto);  stroke-width: 2.5; }
+
+/* Botones + / − / Mundo sobre el mapa */
+.controles-zoom { position: absolute; top: 6px; left: 6px; display: flex; flex-direction: column; gap: 4px; }
+.controles-zoom button { padding: 4px 10px; background: rgba(247, 249, 245, .92); }
+
+
+/* ---------------------------------------------------------------------
+   11. RÉCORDS, RANKING Y PANTALLA FINAL
+   --------------------------------------------------------------------- */
+/* Puntuación grande de la pantalla final */
+.puntuacion-grande { font: 3.4rem/1 var(--fuente-maquina); text-align: center; margin: 14px 0 0; }
+
+/* Tarjeta de un récord (pantalla "Récords") */
+.tarjeta-record { margin-top: 12px; padding: 10px 14px; border: 2px solid var(--color-borde); border-radius: 4px; background: var(--color-papel-claro); }
+.tarjeta-record h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.tarjeta-record p  { margin: 2px 0; }
+
+/* Campo para escribir el apodo */
+.campo-apodo {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: var(--fuente-maquina);
+  font-size: 1rem;
+  background: var(--color-blanco);
+  border: 2px solid var(--color-tinta);
+  border-radius: 4px;
+}
+
+/* Pestañas (Con puntos / Supervivencia, Nivel 1 / 2A / 2B) */
+.pestanas { display: flex; gap: 6px; margin-top: 14px; }
+.pestanas button { flex: 1; padding: 8px 4px; }
+.pestanas button.activa { background: var(--color-azul-pasaporte); color: var(--color-dorado); border-color: var(--color-azul-pasaporte); }
+
+/* Lista del ranking (posición, apodo, puntos) */
+.lista-ranking { list-style: none; margin: 14px 0 0; padding: 0; }
+.lista-ranking li { display: grid; grid-template-columns: 2rem 1fr auto; gap: 8px; padding: 7px 8px; border-bottom: 1px solid var(--color-borde); }
+.lista-ranking li.es-tuyo { background: rgba(200, 162, 74, .25); font-weight: 700; }   /* tu fila resaltada */
+.lista-ranking .nombre-jugador { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-ranking b { font-family: var(--fuente-maquina); }
+
+
+/* ---------------------------------------------------------------------
+   12. ACCESIBILIDAD: si el usuario pide menos movimiento, sin animaciones
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .sello.visible { animation: none; }
+  .puntos-flotantes.visible { animation: none; opacity: 1; }
+}
