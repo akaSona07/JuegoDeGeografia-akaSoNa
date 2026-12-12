@@ -6,174 +6,126 @@
 <title>akaSoNa v2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0f1f38;--gold:#c8a24a;--paper:#e8eee4;--ink:#1d2b3a;--green:#1f7a4d;--red:#b3262e;--line:#7f9a8b;--serif:"Old Standard TT",Georgia,serif;--type:"Special Elite","Courier New",monospace}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;justify-content:center;padding:24px 14px;font-family:var(--serif);color:var(--ink);background:radial-gradient(circle at 50% 0,#1d3a63 0,var(--navy) 62%)}
-.book{width:100%;max-width:520px}
-.cover{text-align:center;color:var(--gold);padding:6px 0 18px}
-.cover h1{margin:0;font-size:2rem;letter-spacing:.04em;font-weight:700}
-.cover p{margin:6px 0 0;font-style:italic;opacity:.85}
-.page{position:relative;background:var(--paper) repeating-radial-gradient(circle at 18% 28%,transparent 0 9px,rgba(60,100,80,.07) 9px 10px);border:3px double var(--line);border-radius:8px;padding:22px 20px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.plate{position:relative;display:flex;align-items:center;justify-content:center;min-height:210px;padding:16px;background:#f7f9f5;border:2px dashed var(--line);border-radius:4px}
-#flag{max-width:100%;max-height:190px;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.28)}
-.stamp{position:absolute;right:6px;bottom:10px;padding:6px 14px;font:1.5rem/1 var(--type);border:4px double currentColor;border-radius:6px;transform:rotate(-12deg);opacity:0;pointer-events:none;background:rgba(247,249,245,.82)}
-.stamp.show{opacity:.94;animation:thud .28s ease-out}
-.stamp.ok{color:var(--green)}.stamp.ko{color:var(--red)}.stamp.rv{color:#a3791a}
-@keyframes thud{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.94}}
-#msg{min-height:3.2em;margin:14px 0 6px;text-align:center;font-size:1.05rem}
-.row{display:flex;gap:8px;margin-top:8px}
-input,select,button{font:inherit;color:inherit}
-#ans{flex:1;min-width:0;padding:11px 12px;font-family:var(--type);font-size:1.05rem;background:#fff;border:2px solid var(--ink);border-radius:4px}
-button{cursor:pointer;padding:11px 16px;border:2px solid var(--ink);border-radius:4px;background:transparent;font-weight:700}
-#go{background:var(--navy);color:var(--gold);border-color:var(--navy)}
-button:hover{filter:brightness(1.12)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.tools{justify-content:space-between;align-items:center}
-select{padding:9px 8px;background:#fff;border:2px solid var(--line);border-radius:4px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 0;padding-top:14px;border-top:2px solid var(--line);text-align:center}
-.stats div{margin:0}.stats dt{font-size:.82rem;font-style:italic}.stats dd{margin:2px 0 0;font:1.6rem var(--type)}
-.stats .a dd{color:var(--green)}.stats .f dd{color:var(--red)}.stats .v dd{color:#a3791a}
-[hidden]{display:none!important}
-.menu h2{margin:0;font-size:1.3rem;text-align:center}
-.menu .hint{margin:4px 0 0;text-align:center;font-style:italic;font-size:.92rem}
-.modes.sep{margin-top:22px;padding-top:20px;border-top:2px solid var(--line)}
-.modes{display:grid;gap:12px;margin-top:14px}
-.mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:14px 16px;text-align:left;font-size:1.1rem;background:#f7f9f5}
-.mode small{font-weight:400;font-style:italic;font-size:.9rem}
-.mode[disabled]{opacity:.55;cursor:not-allowed;border-style:dashed;filter:none}
-.plate.map{display:block;padding:0;min-height:0;overflow:hidden}
-#mapbox{position:relative}
-#map{display:block;width:100%;aspect-ratio:360/145;background:#d7e3e6;touch-action:none;cursor:grab}
-#map path{fill:#c7d5c1;stroke:#6d8a7a;stroke-width:.6;vector-effect:non-scaling-stroke}
-#map .ring{fill:transparent;stroke:#6d8a7a;stroke-width:1;vector-effect:non-scaling-stroke}
-#map .t{fill:#d94f3d}#map .good{fill:#2e9a63}#map .bad{fill:#b3262e}
-#map circle.t{fill:rgba(217,79,61,.3);stroke:#d94f3d;stroke-width:2.5}
-#map circle.good{fill:rgba(46,154,99,.3);stroke:#2e9a63;stroke-width:2.5}
-#map circle.bad{fill:rgba(179,38,46,.3);stroke:#b3262e;stroke-width:2.5}
-.zoom{position:absolute;top:6px;left:6px;display:flex;flex-direction:column;gap:4px}
-.zoom button{padding:4px 10px;background:rgba(247,249,245,.92)}
-.gain{position:absolute;left:14px;bottom:12px;font:1.7rem var(--type);color:var(--green);opacity:0;pointer-events:none;text-shadow:0 1px 0 #fff}
-.gain.show{animation:rise 1.3s ease-out forwards}
-@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
-.big{font:3.4rem/1 var(--type);text-align:center;margin:14px 0 0}
-.rec{margin-top:12px;padding:10px 14px;border:2px solid var(--line);border-radius:4px;background:#f7f9f5}
-.rec h3{margin:0 0 6px;font-size:1.05rem}.rec p{margin:2px 0}
-#nick{flex:1;min-width:0;padding:10px 12px;font-family:var(--type);font-size:1rem;background:#fff;border:2px solid var(--ink);border-radius:4px}
-.tabs{display:flex;gap:6px;margin-top:14px}
-.tabs button{flex:1;padding:8px 4px}
-.tabs button.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
-.top{list-style:none;margin:14px 0 0;padding:0}
-.top li{display:grid;grid-template-columns:2rem 1fr auto;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line)}
-.top li.me{background:rgba(200,162,74,.25);font-weight:700}
-.top .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top b{font-family:var(--type)}
-@media (prefers-reduced-motion:reduce){.stamp.show{animation:none}.gain.show{animation:none;opacity:1}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="book">
-  <header class="cover">
-    <h1>akaSoNa v2.0</h1>
-    <p>Te sabes menos de lo que crees</p>
+<main class="libro">
+  <header class="cabecera">
+    <h1>akaSoNa v2.2.1</h1>
+    <p>Te sabes menos de lo que crees?</p>
   </header>
-  <section class="page menu" id="menu">
+  <section class="pagina pantalla-menu" id="menu">
     <h2>Partidas con puntos</h2>
-    <p class="hint" id="mhint"></p>
-    <div class="modes">
-      <button id="p1" class="mode" type="button">Nivel 1 · Adivina la bandera<small id="b1"></small></button>
-      <button id="p2" class="mode" type="button">Nivel 2A · Adivina el país en el mapa<small id="b2"></small></button>
-      <button id="p3" class="mode" type="button">Nivel 2B · Pulsa el país en el mapa<small id="b3"></small></button>
+    <p class="texto-ayuda" id="mhint"></p>
+    <div class="lista-botones">
+      <button id="p1" class="boton-modo" type="button">Nivel 1 · Adivina la bandera<small id="b1"></small></button>
+      <button id="p2" class="boton-modo" type="button">Nivel 2A · Adivina el país en el mapa<small id="b2"></small></button>
+      <button id="p3" class="boton-modo" type="button">Nivel 2B · Pulsa el país en el mapa<small id="b3"></small></button>
     </div>
-    <div class="modes sep">
-      <button id="rankbtn" class="mode" type="button" hidden>Ranking mundial<small>Los mejores jugadores de cada modo.</small></button>
-      <button id="recbtn" class="mode" type="button">Récords<small>Tu mejor puntuación en cada modo.</small></button>
-      <button id="free" class="mode" type="button">Modo libre<small>Sin puntos y sin final: practica todo lo que quieras.</small></button>
+    <div class="lista-botones con-separador">
+      <button id="survbtn" class="boton-modo" type="button">Supervivencia<small>3 vidas: la partida acaba al tercer fallo.</small></button>
+      <button id="rankbtn" class="boton-modo" type="button" hidden>Ranking mundial<small>Los mejores jugadores de cada modo.</small></button>
+      <button id="recbtn" class="boton-modo" type="button">Récords<small>Tu mejor puntuación en cada modo.</small></button>
+      <button id="free" class="boton-modo" type="button">Modo libre<small>Sin puntos y sin final: practica todo lo que quieras.</small></button>
     </div>
   </section>
-  <section class="page menu" id="freemenu" hidden>
+  <section class="pagina pantalla-menu" id="freemenu" hidden>
     <h2>Modo libre</h2>
-    <p class="hint">Sin puntos y sin final.</p>
-    <div class="modes">
-      <button id="m1" class="mode" type="button">Nivel 1 · Adivina la bandera<small>Te enseñamos la bandera y escribes el país.</small></button>
-      <button id="m2" class="mode" type="button">Nivel 2A · Adivina el país en el mapa<small>Se ilumina un país y escribes su nombre.</small></button>
-      <button id="m3" class="mode" type="button">Nivel 2B · Pulsa el país en el mapa<small>Te decimos un país y lo pulsas en el mapa.</small></button>
+    <p class="texto-ayuda">Sin puntos y sin final.</p>
+    <div class="lista-botones">
+      <button id="m1" class="boton-modo" type="button">Nivel 1 · Adivina la bandera<small>Te enseñamos la bandera y escribes el país.</small></button>
+      <button id="m2" class="boton-modo" type="button">Nivel 2A · Adivina el país en el mapa<small>Se ilumina un país y escribes su nombre.</small></button>
+      <button id="m3" class="boton-modo" type="button">Nivel 2B · Pulsa el país en el mapa<small>Te decimos un país y lo pulsas en el mapa.</small></button>
     </div>
-    <button id="fback" type="button" style="margin-top:16px;width:100%">← Volver al menú</button>
+    <button id="fback" type="button" class="boton-ancho">← Volver al menú</button>
   </section>
-  <section class="page menu" id="recs" hidden>
+  <section class="pagina pantalla-menu" id="recs" hidden>
     <h2>Récords</h2>
-    <p class="hint" id="rhint"></p>
+    <p class="texto-ayuda" id="rhint"></p>
     <div id="reclist"></div>
-    <button id="recdel" type="button" style="margin-top:16px;width:100%">Borrar récords</button>
-    <button id="recback" type="button" style="margin-top:8px;width:100%">← Volver al menú</button>
+    <button id="recdel" type="button" class="boton-ancho">Borrar récords</button>
+    <button id="recback" type="button" class="boton-ancho-junto">← Volver al menú</button>
   </section>
-  <section class="page menu" id="rank" hidden>
+  <section class="pagina pantalla-menu" id="survmenu" hidden>
+    <h2>Supervivencia</h2>
+    <p class="texto-ayuda" id="shint"></p>
+    <div class="lista-botones">
+      <button id="sp1" class="boton-modo" type="button">Nivel 1 · Adivina la bandera<small id="b4"></small></button>
+      <button id="sp2" class="boton-modo" type="button">Nivel 2A · Adivina el país en el mapa<small id="b5"></small></button>
+      <button id="sp3" class="boton-modo" type="button">Nivel 2B · Pulsa el país en el mapa<small id="b6"></small></button>
+    </div>
+    <button id="sback" type="button" class="boton-ancho">← Volver al menú</button>
+  </section>
+  <section class="pagina pantalla-menu" id="rank" hidden>
     <h2>Ranking mundial</h2>
-    <p class="hint">Los 10 mejores de cada modo.</p>
-    <div class="tabs">
+    <p class="texto-ayuda">Los 10 mejores de cada modo.</p>
+    <div class="pestanas">
+      <button id="rk0" type="button" class="activa">Con puntos</button>
+      <button id="rk1" type="button">Supervivencia</button>
+    </div>
+    <div class="pestanas">
       <button id="r1" type="button" data-m="flag">Nivel 1</button>
       <button id="r2" type="button" data-m="type">Nivel 2A</button>
       <button id="r3" type="button" data-m="click">Nivel 2B</button>
     </div>
-    <ol id="rtop" class="top"></ol>
-    <p class="hint" id="rstat"></p>
-    <button id="rankback" type="button" style="margin-top:16px;width:100%">← Volver al menú</button>
+    <ol id="rtop" class="lista-ranking"></ol>
+    <p class="texto-ayuda" id="rstat"></p>
+    <button id="rankback" type="button" class="boton-ancho">← Volver al menú</button>
   </section>
-  <section class="page menu" id="end" hidden>
+  <section class="pagina pantalla-menu" id="end" hidden>
     <h2>Partida terminada</h2>
-    <p class="hint" id="emode"></p>
-    <p class="big" id="escore">0</p>
-    <p class="hint">puntos</p>
-    <div style="text-align:center;margin:12px 0 4px"><div id="erec" class="stamp show ok" style="position:static;display:inline-block" hidden>¡Nuevo récord!</div></div>
-    <p class="hint" id="ebest"></p>
-    <p class="hint" id="edet"></p>
-    <p class="hint" id="esave" style="color:var(--red)"></p>
+    <p class="texto-ayuda" id="emode"></p>
+    <p class="puntuacion-grande" id="escore">0</p>
+    <p class="texto-ayuda">puntos</p>
+    <div class="centrado"><div id="erec" class="sello visible acierto en-linea" hidden>¡Nuevo récord!</div></div>
+    <p class="texto-ayuda" id="ebest"></p>
+    <p class="texto-ayuda" id="edet"></p>
+    <p class="texto-ayuda texto-error" id="esave"></p>
     <div id="online" hidden>
-      <div id="nickrow" class="row">
-        <input id="nick" type="text" maxlength="20" placeholder="Tu apodo (máx. 20)" aria-label="Apodo" autocomplete="off">
+      <div id="nickrow" class="fila">
+        <input id="nick" class="campo-apodo" type="text" maxlength="20" placeholder="Tu apodo (máx. 20)" aria-label="Apodo" autocomplete="off">
         <button id="nsend" type="button">Enviar al ranking</button>
       </div>
-      <p class="hint" id="nstatus">No pongas tu nombre real.</p>
-      <ol id="etop" class="top"></ol>
-      <button id="nchange" type="button" hidden style="margin-top:8px;width:100%">Cambiar apodo</button>
+      <p class="texto-ayuda" id="nstatus">No pongas tu nombre real.</p>
+      <ol id="etop" class="lista-ranking"></ol>
+      <button id="nchange" type="button" hidden class="boton-ancho-junto">Cambiar apodo</button>
     </div>
-    <div class="modes">
-      <button id="again" class="mode" type="button">Jugar otra vez</button>
-      <button id="endmenu" class="mode" type="button">Volver al menú</button>
+    <div class="lista-botones">
+      <button id="again" class="boton-modo" type="button">Jugar otra vez</button>
+      <button id="endmenu" class="boton-modo" type="button">Volver al menú</button>
     </div>
   </section>
-  <section class="page" id="game" hidden>
-    <div class="plate" id="plate">
-      <img id="flag" alt="Bandera que debes identificar">
-      <div id="mapbox" hidden>
-        <svg id="map" viewBox="-180 -85 360 145" role="img" aria-label="Mapa del mundo"></svg>
-        <div class="zoom"><button id="zi" type="button" aria-label="Acercar">+</button><button id="zo" type="button" aria-label="Alejar">−</button><button id="zr" type="button">Mundo</button></div>
+  <section class="pagina" id="game" hidden>
+    <div class="marco-juego" id="plate">
+      <img id="flag" class="bandera" alt="Bandera que debes identificar">
+      <div id="mapbox" class="mapa-contenedor" hidden>
+        <svg id="map" class="mapa" viewBox="-180 -85 360 145" role="img" aria-label="Mapa del mundo"></svg>
+        <div class="controles-zoom"><button id="zi" type="button" aria-label="Acercar">+</button><button id="zo" type="button" aria-label="Alejar">−</button><button id="zr" type="button">Mundo</button></div>
       </div>
-      <div id="gain" class="gain" aria-hidden="true"></div>
-      <div id="stamp" class="stamp" aria-hidden="true"></div>
+      <div id="gain" class="puntos-flotantes" aria-hidden="true"></div>
+      <div id="stamp" class="sello" aria-hidden="true"></div>
     </div>
-    <p id="msg" aria-live="polite"></p>
+    <p id="msg" class="mensaje" aria-live="polite"></p>
     <form id="form" autocomplete="off">
-      <div class="row">
-        <input id="ans" type="text" placeholder="¿De qué país es?" aria-label="Nombre del país" autocapitalize="off" spellcheck="false">
-        <button id="go" type="submit">Comprobar</button>
+      <div class="fila">
+        <input id="ans" class="campo-respuesta" type="text" placeholder="¿De qué país es?" aria-label="Nombre del país" autocapitalize="off" spellcheck="false">
+        <button id="go" class="boton-principal" type="submit">Comprobar</button>
       </div>
     </form>
-    <div class="row tools">
-      <div style="display:flex;gap:8px"><button id="back" type="button">Modos</button><button id="rev" type="button">Revelar</button></div>
+    <div class="fila fila-herramientas">
+      <div class="grupo-botones"><button id="back" type="button">Modos</button><button id="rev" type="button">Revelar</button></div>
     </div>
-    <dl class="stats" id="fstats">
+    <dl class="marcador" id="fstats">
       <div><dt>Rondas</dt><dd id="sr">0</dd></div>
-      <div class="a"><dt>Aciertos</dt><dd id="sa">0</dd></div>
-      <div class="f"><dt>Fallos</dt><dd id="sf">0</dd></div>
-      <div class="v"><dt>Reveladas</dt><dd id="sv">0</dd></div>
+      <div class="aciertos"><dt>Aciertos</dt><dd id="sa">0</dd></div>
+      <div class="fallos"><dt>Fallos</dt><dd id="sf">0</dd></div>
+      <div class="reveladas"><dt>Reveladas</dt><dd id="sv">0</dd></div>
     </dl>
-    <dl class="stats" id="pstats" hidden>
+    <dl class="marcador" id="pstats" hidden>
       <div><dt>Puntos</dt><dd id="pp">0</dd></div>
       <div><dt id="pkt">Racha ×1.0</dt><dd id="pk">0</dd></div>
-      <div><dt>Rondas</dt><dd id="pr">0/20</dd></div>
-      <div class="a"><dt>Aciertos</dt><dd id="pa">0</dd></div>
+      <div><dt id="prt">Rondas</dt><dd id="pr">0/20</dd></div>
+      <div class="aciertos"><dt>Aciertos</dt><dd id="pa">0</dd></div>
     </dl>
   </section>
 </main>
@@ -431,7 +383,7 @@ const clearTimer = () => { clearInterval(timer); timer = null; };
 // Pasa sola a la siguiente bandera: 1 s si aciertas, 5 s si fallas o revelas
 function startTimer(secs) {
   let left = secs;
-  const lbl = POINTS && S.r >= ROUNDS ? "Resultado" : "Siguiente";
+  const lbl = POINTS && over() ? "Resultado" : "Siguiente";
   $("go").textContent = `${lbl} (${left})`;
   timer = setInterval(() => {
     left--;
@@ -450,11 +402,11 @@ function build() {
 
 function stamp(cls, text) {
   const s = $("stamp");
-  s.className = "stamp";
+  s.className = "sello";
   if (!cls) return;
   void s.offsetWidth;
   s.textContent = text;
-  s.className = "stamp show " + cls;
+  s.className = "sello visible " + cls;
 }
 
 function stats() {
@@ -465,13 +417,13 @@ function stats() {
 
 function next() {
   clearTimer();
-  if (POINTS && S.r >= ROUNDS) return finish();
+  if (POINTS && over()) return finish();
   if (!deck.length) build();
   if (!deck.length) return;
   cur = deck.pop();
   locked = false;
   t0 = performance.now();
-  $("gain").className = "gain";
+  $("gain").className = "puntos-flotantes";
   stamp();
   const click = MODE === "click";
   $("ans").value = "";
@@ -483,7 +435,7 @@ function next() {
   else {
     clearMarks();
     if (click) { $("msg").textContent = `Pulsa en el mapa: ${cur.n}`; setVB(WV); }
-    else { mark(cur.k, "t"); $("msg").textContent = "¿Qué país está iluminado?"; focus(cur.k); }
+    else { mark(cur.k, "objetivo"); $("msg").textContent = "¿Qué país está iluminado?"; focus(cur.k); }
   }
   if (!click) $("ans").focus();
 }
@@ -496,7 +448,7 @@ function resolve(kind, text, cls, label, q) {
       const base = q === "typo" ? 70 : 100 + Math.round(50 * Math.max(0, 1 - (performance.now() - t0) / 10000));
       gain = Math.round(base * mult());
       P.score += gain; P.streak++; P.max = Math.max(P.max, P.streak);
-    } else P.streak = 0;
+    } else { P.streak = 0; if (SURV) L--; }
   }
   S.r++; S[kind]++;
   stats();
@@ -507,7 +459,7 @@ function resolve(kind, text, cls, label, q) {
   $("rev").disabled = true;
   $("go").hidden = false;
   if (MODE !== "flag") {
-    mark(cur.k, kind === "a" || MODE === "click" ? "good" : "t");
+    mark(cur.k, kind === "a" || MODE === "click" ? "correcto" : "objetivo");
     if (kind !== "a") focus(cur.k);
   }
   startTimer(kind === "a" ? 1 : 5);
@@ -520,11 +472,11 @@ $("form").addEventListener("submit", e => {
   const v = $("ans").value;
   if (!v.trim()) return;
   const q = check(v, cur);
-  if (q) resolve("a", q === "typo" ? `Casi: se escribe ${cur.n}.` : `Correcto: ${cur.n}.`, "ok", "¡Acierto!", q);
-  else resolve("f", MODE === "flag" ? `No era esa. Esta bandera es de ${cur.n}.` : `No era ese. Es ${cur.n}.`, "ko", "Fallo");
+  if (q) resolve("a", q === "typo" ? `Casi: se escribe ${cur.n}.` : `Correcto: ${cur.n}.`, "acierto", "¡Acierto!", q);
+  else resolve("f", MODE === "flag" ? `No era esa. Esta bandera es de ${cur.n}.` : `No era ese. Es ${cur.n}.`, "fallo", "Fallo");
 });
 $("rev").addEventListener("click", () => {
-  if (!locked) resolve("v", MODE === "flag" ? `Es la bandera de ${cur.n}.` : `Era ${cur.n}.`, "rv", "Revelada");
+  if (!locked) resolve("v", MODE === "flag" ? `Es la bandera de ${cur.n}.` : `Era ${cur.n}.`, "revelada", "Revelada");
 });
 $("flag").addEventListener("error", () => {
   if (!FLAGS[cur.c] && srcTry < SRC.length - 1) { srcTry++; return showFlag(); }
@@ -561,7 +513,7 @@ function focus(k) {
 }
 const els = k => $("map").querySelectorAll(`[data-k="${CSS.escape(k)}"]`);
 const mark = (k, c) => els(k).forEach(e => e.classList.add(c));
-const clearMarks = () => $("map").querySelectorAll(".t,.good,.bad").forEach(e => e.classList.remove("t", "good", "bad"));
+const clearMarks = () => $("map").querySelectorAll(".objetivo,.correcto,.incorrecto").forEach(e => e.classList.remove("objetivo", "correcto", "incorrecto"));
 
 function buildMap(topo) {
   const [sx, sy] = topo.transform.scale, [tx, ty] = topo.transform.translate;
@@ -590,7 +542,7 @@ function buildMap(topo) {
     MAPK[k] = { bb, cx, cy, name: g.properties.name };
     out += `<path data-k="${k}" d="${d}"/>`;
     if (Math.max(bb[2] - bb[0], bb[3] - bb[1]) < 3) // diminuto: círculo para verlo y pulsarlo
-      out += `<circle class="ring" data-k="${k}" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1.4"/>`;
+      out += `<circle class="anillo" data-k="${k}" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1.4"/>`;
   }
   $("map").innerHTML = out;
 }
@@ -636,18 +588,23 @@ function pick(el) {
   const t = el && el.closest && el.closest("[data-k]");
   if (!t || locked || MODE !== "click") return;
   const k = t.dataset.k;
-  if (k === cur.k) return resolve("a", `Correcto: ${cur.n}.`, "ok", "¡Acierto!", "exact");
+  if (k === cur.k) return resolve("a", `Correcto: ${cur.n}.`, "acierto", "¡Acierto!", "exact");
   const o = DATA.find(o => o.k === k), name = o ? o.n : MAPK[k].name;
-  mark(k, "bad");
-  resolve("f", `Has pulsado ${name}. ${cur.n} está en verde.`, "ko", "Fallo");
+  mark(k, "incorrecto");
+  resolve("f", `Has pulsado ${name}. ${cur.n} está en verde.`, "fallo", "Fallo");
 }
 
 // ---------- Puntos y récords (v2.0) ----------
 const ROUNDS = 20; // banderas por partida con puntos (cámbialo aquí)
 const NAMES = { flag: "Nivel 1 · Adivina la bandera", type: "Nivel 2A · Adivina el país en el mapa", click: "Nivel 2B · Pulsa el país en el mapa" };
-const BTN = { flag: "b1", type: "b2", click: "b3" };
+for (const k of ["flag", "type", "click"]) NAMES["s" + k] = "Supervivencia · " + NAMES[k];
+const BTN = { flag: "b1", type: "b2", click: "b3", sflag: "b4", stype: "b5", sclick: "b6" };
 const RK = "akasona-v2-records";
 let POINTS = false, t0 = 0, P = { score: 0, streak: 0, max: 0 }, saveFailed = false, armed = null;
+let SURV = false, L = 3;
+const LIVES = 3;
+const gkey = () => (SURV ? "s" : "") + MODE; // clave de récords y ranking: flag, sflag...
+const over = () => SURV ? (L <= 0 || (!deck.length && S.r > 0)) : S.r >= ROUNDS;
 const loadRec = () => { try { return JSON.parse(localStorage.getItem(RK)) || {}; } catch (e) { return {}; } };
 let REC = loadRec();
 function saveRec() { try { localStorage.setItem(RK, JSON.stringify(REC)); saveFailed = false; } catch (e) { saveFailed = true; } }
@@ -656,27 +613,28 @@ const mult = () => Math.min(2, 1 + 0.1 * P.streak);
 function pst() {
   $("pp").textContent = P.score; $("pk").textContent = P.streak;
   $("pkt").textContent = "Racha ×" + mult().toFixed(1);
-  $("pr").textContent = S.r + "/" + ROUNDS; $("pa").textContent = S.a;
+  $("pr").textContent = SURV ? "♥".repeat(Math.max(L, 0)) + "♡".repeat(LIVES - Math.max(L, 0)) : S.r + "/" + ROUNDS; $("pa").textContent = S.a;
 }
 function gainFx(g) {
   const e = $("gain");
-  e.className = "gain";
+  e.className = "puntos-flotantes";
   if (!POINTS || !g) return;
   void e.offsetWidth;
   e.textContent = "+" + g;
-  e.className = "gain show";
+  e.className = "puntos-flotantes visible";
 }
 function refreshMenu() {
   for (const m in BTN) {
     const r = REC[m];
-    $(BTN[m]).textContent = r && r.score ? `Mejor: ${r.score} · ${ROUNDS} banderas` : `Sin récord todavía · ${ROUNDS} banderas`;
+    const suf = m[0] === "s" ? "" : ` · ${ROUNDS} banderas`;
+    $(BTN[m]).textContent = (r && r.score ? `Mejor: ${r.score}` : "Sin récord todavía") + suf;
   }
 }
 function finish() {
   clearTimer();
-  const old = REC[MODE] || {};
+  const K = gkey(), old = REC[K] || {};
   const isRec = P.score > (old.score || 0);
-  REC[MODE] = {
+  REC[K] = {
     score: isRec ? P.score : old.score || 0,
     correct: isRec ? S.a : old.correct || 0,
     date: isRec ? new Date().toLocaleDateString("es-ES") : old.date || "",
@@ -684,11 +642,11 @@ function finish() {
   };
   saveRec();
   $("game").hidden = true; $("end").hidden = false;
-  $("emode").textContent = NAMES[MODE];
+  $("emode").textContent = NAMES[K];
   $("escore").textContent = P.score;
-  $("edet").textContent = `Aciertos ${S.a} · Fallos ${S.f} · Reveladas ${S.v} · Racha máxima ${P.max}`;
+  $("edet").textContent = `Aciertos ${S.a} · Fallos ${S.f} · Reveladas ${S.v} · Racha máxima ${P.max}` + (SURV ? ` · Rondas ${S.r}` + (L > 0 ? " · ¡Has completado todas las banderas!" : "") : "");
   $("erec").hidden = !isRec;
-  $("ebest").textContent = isRec ? "" : `Tu récord en este modo: ${REC[MODE].score}`;
+  $("ebest").textContent = isRec ? "" : `Tu récord en este modo: ${REC[K].score}`;
   $("esave").textContent = saveFailed ? "No se pudo guardar el récord en este dispositivo." : "";
   if (ONLINE && P.score > 0) showOnline(); else $("online").hidden = true;
 }
@@ -696,8 +654,8 @@ function showRecs() {
   $("menu").hidden = true; $("recs").hidden = false;
   $("reclist").innerHTML = Object.keys(NAMES).map(m => {
     const r = REC[m];
-    return `<div class="rec"><h3>${NAMES[m]}</h3>` + (r && r.score
-      ? `<p><b>${r.score}</b> puntos · ${r.correct}/${ROUNDS} aciertos · ${r.date}</p><p>Mejor racha: ${r.streak}</p>`
+    return `<div class="tarjeta-record"><h3>${NAMES[m]}</h3>` + (r && r.score
+      ? `<p><b>${r.score}</b> puntos · ${r.correct}${m[0] === "s" ? "" : "/" + ROUNDS} aciertos · ${r.date}</p><p>Mejor racha: ${r.streak}</p>`
       : `<p>Sin récord todavía.</p>`) + `</div>`;
   }).join("");
 }
@@ -706,33 +664,41 @@ function disarm() { clearTimeout(armed); armed = null; $("recdel").textContent =
 // ---------- Ranking global (Supabase) ----------
 // Rellena estas dos líneas con los datos de tu proyecto (Project Settings > API).
 // Es la clave PÚBLICA (anon / publishable). NUNCA pongas aquí la service_role.
-const SB_URL = "https://lonbesnpwtqemnfbbxkx.supabase.co";
-const SB_KEY = "sb_publishable_7XT5M33MQLgklqughxf7eQ_HZbuYCsx";
+const SB_URL = "https://lonbesnpwtqemnfbbxkx.supabase.co"; // p. ej. "https://abcdefgh.supabase.co"
+const SB_KEY = "sb_publishable_7XT5M33MQLgklqughxf7eQ_HZbuYCsx"; // p. ej. "eyJ..." o "sb_publishable_..."
 const ONLINE = !!(SB_URL && SB_KEY);
 const NK = "akasona-nick";
 const getNick = () => { try { return localStorage.getItem(NK) || ""; } catch (e) { return ""; } };
 const setNick = v => { try { localStorage.setItem(NK, v); } catch (e) {} };
 function sb(path, opt = {}) {
-  const h = { apikey: SB_KEY, "Content-Type": "application/json", ...(opt.headers || {}) };
-  if (SB_KEY.startsWith("eyJ")) h.Authorization = "Bearer " + SB_KEY; // las claves nuevas (sb_publishable_) no la necesitan
-  return fetch(SB_URL.replace(/\/$/, "") + "/rest/v1/" + path, { ...opt, headers: h });
+  const key = SB_KEY.trim();
+  const base = SB_URL.trim().replace(/\/rest\/v1.*$/, "").replace(/\/+$/, "");
+  const h = { apikey: key, "Content-Type": "application/json", ...(opt.headers || {}) };
+  if (key.startsWith("eyJ")) h.Authorization = "Bearer " + key; // las claves nuevas (sb_publishable_) no la necesitan
+  return fetch(base + "/rest/v1/" + path, { ...opt, headers: h });
 }
+async function httpErr(r) {
+  let m = "";
+  try { const j = await r.json(); m = j.message || j.hint || j.error || ""; } catch (e) {}
+  return new Error("error " + r.status + (m ? ": " + m : ""));
+}
+const why = e => e instanceof TypeError ? "sin conexión, o la red bloquea supabase.co, o la URL está mal escrita" : e.message;
 async function topList(mode) {
   const r = await sb(`ranking?mode=eq.${mode}&select=name,score,correct,streak&order=score.desc,created_at.asc&limit=100`);
-  if (!r.ok) throw new Error("HTTP " + r.status);
+  if (!r.ok) throw await httpErr(r);
   return r.json();
 }
 async function sendScore(name) {
   const r = await sb("scores", { method: "POST", headers: { Prefer: "return=minimal" },
-    body: JSON.stringify({ mode: MODE, name, score: P.score, correct: S.a, streak: P.max }) });
-  if (!r.ok) throw new Error("HTTP " + r.status);
+    body: JSON.stringify({ mode: gkey(), name, score: P.score, correct: S.a, streak: P.max }) });
+  if (!r.ok) throw await httpErr(r);
 }
 const mkEl = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 function renderTop(list, rows, me) {
   list.innerHTML = "";
   rows.slice(0, 10).forEach((r, i) => {
-    const li = mkEl("li", undefined, me && r.name.toLowerCase() === me.toLowerCase() ? "me" : "");
-    li.append(mkEl("span", String(i + 1)), mkEl("span", r.name, "nm"), mkEl("b", String(r.score)));
+    const li = mkEl("li", undefined, me && r.name.toLowerCase() === me.toLowerCase() ? "es-tuyo" : "");
+    li.append(mkEl("span", String(i + 1)), mkEl("span", r.name, "nombre-jugador"), mkEl("b", String(r.score)));
     list.append(li);
   });
 }
@@ -752,40 +718,42 @@ async function submitScore(raw) {
   setNick(nick);
   $("nstatus").textContent = "Enviando…";
   try { await sendScore(nick); }
-  catch (e) { $("nickrow").hidden = false; $("nick").value = nick; $("nstatus").textContent = "No se pudo enviar. Comprueba la conexión y pulsa de nuevo en Enviar."; return; }
+  catch (e) { $("nickrow").hidden = false; $("nick").value = nick; $("nstatus").textContent = "No se pudo enviar (" + why(e) + "). Pulsa de nuevo en Enviar."; return; }
   $("nickrow").hidden = true; $("nchange").hidden = false;
   try {
-    const rows = await topList(MODE);
+    const rows = await topList(gkey());
     renderTop($("etop"), rows, nick);
     const pos = rows.findIndex(r => r.name.toLowerCase() === nick.toLowerCase()) + 1;
     $("nstatus").textContent = pos ? `Enviado como ${nick}. Eres el nº ${pos} del ranking.` : `Enviado como ${nick}.`;
   } catch (e) { $("nstatus").textContent = `Enviado como ${nick}.`; }
 }
-let rankReq = 0;
+let rankReq = 0, RKIND = "", rankM = "flag";
 async function loadRank(m) {
-  const id = ++rankReq;
-  ["r1", "r2", "r3"].forEach(b => $(b).classList.toggle("on", $(b).dataset.m === m));
+  const id = ++rankReq; rankM = m;
+  ["r1", "r2", "r3"].forEach(b => $(b).classList.toggle("activa", $(b).dataset.m === m));
   $("rtop").innerHTML = ""; $("rstat").textContent = "Cargando…";
   try {
-    const rows = await topList(m);
+    const rows = await topList(RKIND + m);
     if (id !== rankReq) return;
     renderTop($("rtop"), rows, getNick());
     $("rstat").textContent = rows.length ? "" : "Todavía no hay puntuaciones en este modo.";
-  } catch (e) { if (id === rankReq) $("rstat").textContent = "No se pudo cargar el ranking. Comprueba tu conexión."; }
+  } catch (e) { if (id === rankReq) $("rstat").textContent = "No se pudo cargar el ranking (" + why(e) + ")."; }
 }
 
-async function start(m, pts) {
-  MODE = m; POINTS = !!pts;
+async function start(m, pts, surv) {
+  MODE = m; POINTS = !!pts; SURV = !!surv; L = LIVES;
   P = { score: 0, streak: 0, max: 0 };
   S.r = S.a = S.f = S.v = 0; stats();
   clearTimer();
   $("menu").hidden = true; $("freemenu").hidden = true; $("end").hidden = true; $("game").hidden = false;
+  $("prt").textContent = SURV ? "Vidas" : "Rondas";
+  $("survmenu").hidden = true;
   $("fstats").hidden = POINTS; $("pstats").hidden = !POINTS;
   $("back").textContent = POINTS ? "Abandonar" : "Modos";
-  $("plate").classList.toggle("map", m !== "flag");
+  $("plate").classList.toggle("con-mapa", m !== "flag");
   $("flag").hidden = m !== "flag"; $("mapbox").hidden = m === "flag";
-  $("stamp").className = "stamp";
-  $("gain").className = "gain";
+  $("stamp").className = "sello";
+  $("gain").className = "puntos-flotantes";
   if (m !== "flag") {
     $("msg").textContent = "Cargando el mapa...";
     $("ans").hidden = $("go").hidden = true;
@@ -796,7 +764,7 @@ async function start(m, pts) {
 }
 function toMenu() {
   clearTimer(); $("game").hidden = true;
-  if (POINTS) { refreshMenu(); $("menu").hidden = false; } else $("freemenu").hidden = false;
+  if (POINTS) { refreshMenu(); (SURV ? $("survmenu") : $("menu")).hidden = false; } else $("freemenu").hidden = false;
 }
 $("p1").addEventListener("click", () => start("flag", true));
 $("p2").addEventListener("click", () => start("type", true));
@@ -819,7 +787,18 @@ $("rankback").addEventListener("click", () => { rankReq++; $("rank").hidden = tr
 $("nsend").addEventListener("click", () => submitScore($("nick").value));
 $("nick").addEventListener("keydown", e => { if (e.key === "Enter") submitScore($("nick").value); });
 $("nchange").addEventListener("click", () => { setNick(""); $("nchange").hidden = true; $("nstatus").textContent = "Se te pedirá un apodo en la próxima partida."; });
-$("again").addEventListener("click", () => start(MODE, true));
+$("shint").textContent = `Tienes ${LIVES} vidas. Fallar o revelar cuesta una. La partida acaba al quedarte sin vidas (o al acertar las ${DATA.length} banderas).`;
+$("survbtn").addEventListener("click", () => { $("menu").hidden = true; $("survmenu").hidden = false; });
+$("sback").addEventListener("click", () => { $("survmenu").hidden = true; $("menu").hidden = false; });
+$("sp1").addEventListener("click", () => start("flag", true, true));
+$("sp2").addEventListener("click", () => start("type", true, true));
+$("sp3").addEventListener("click", () => start("click", true, true));
+["rk0", "rk1"].forEach((b, i) => $(b).addEventListener("click", () => {
+  RKIND = i ? "s" : "";
+  $("rk0").classList.toggle("activa", !i); $("rk1").classList.toggle("activa", !!i);
+  loadRank(rankM);
+}));
+$("again").addEventListener("click", () => start(MODE, true, SURV));
 $("endmenu").addEventListener("click", () => { $("end").hidden = true; refreshMenu(); $("menu").hidden = false; });
 $("back").addEventListener("click", toMenu);
 $("mhint").textContent = `${ROUNDS} banderas por partida. 100 puntos por acierto, hasta +50 por rapidez y racha de hasta ×2.`;
