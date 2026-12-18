@@ -50,7 +50,7 @@
 
   /* Fuentes (con alternativa por si no cargan) */
   --fuente-texto: "Verdana,", Georgia, serif;
-  --fuente-maquina: "Special Elite", "Courier New", monospace; /* números, sellos, campos */
+  --fuente-maquina: "Verdana", "Courier New", monospace; /* números, sellos, campos */
 }
 
 
