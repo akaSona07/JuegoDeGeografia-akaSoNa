@@ -1,2 +1,3 @@
 # JuegoDeGeografia-akaSoNa
-Juego de geografía con varios modos diferentes
+Juego de geografía con varios modos diferentes y nuevas actualizaciones en camino...
+https://akasona07.github.io/JuegoDeGeografia-akaSoNa/
