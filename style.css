@@ -49,7 +49,7 @@
   --mapa-incorrecto: #b3262e;
 
   /* Fuentes (con alternativa por si no cargan) */
-  --fuente-texto: "Old Standard TT", Georgia, serif;
+  --fuente-texto: "Verdana,", Georgia, serif;
   --fuente-maquina: "Special Elite", "Courier New", monospace; /* números, sellos, campos */
 }
 
